@@ -14,6 +14,7 @@ Personal portfolio of Mengge Ai, M.Eng. student in Software Engineering at South
 | `hark.css`, `hark-hero.css` | 样式 / Styles |
 | `hark.js` | 交互脚本 / Scripts |
 | `lensflow_story.jpg` | LensFlow 截图 / Screenshot |
+| `insight_workspace.jpg`, `insight_report-review.jpg` | InsightAgent 截图 / Screenshots |
 
 ## 联系 / Contact
 
