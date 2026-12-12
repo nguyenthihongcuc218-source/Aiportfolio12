@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>艾梦格 个人作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Nunito:wght@500;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Macaron palette: the user's chosen style for this page. */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: light;
+        --x-cream: #FFFBF5;
+        --x-pink: #F8C8DC;
+        --x-mint: #B8E6D3;
+        --x-lav: #D4C4F0;
+        --x-lemon: #FFF1A8;
+        --x-sky: #BDE0FE;
+        --x-peach: #FFD6BA;
+        --x-ink: #3A3042;
+        --x-ink-2: #5E5266;
+        --x-pink-deep: #B03A6E;
+        --x-lav-deep: #6A4BB0;
+        --x-line: #3A30421f;
+        --text-primary: var(--x-ink);
+        --text-secondary: var(--x-ink-2);
+        --fill-primary-on: var(--x-cream);
+        --fill-primary: var(--x-ink);
+        --text-primary-on: var(--x-cream);
+        --fill-tertiary: #F6EEE6;
+        --stroke-secondary: var(--x-line);
+        --stroke-primary: #3A304233;
+        --x-round: "Nunito", "Poppins", "PingFang SC", "HarmonyOS Sans SC", "Yuanti SC", "Microsoft YaHei UI", "Microsoft YaHei", ui-rounded, system-ui, sans-serif;
+        --x-head: "Nunito", "Yuanti SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", ui-rounded, system-ui, sans-serif;
+        --sans: var(--x-round);
+        --x-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --x-outline: 2.5px solid var(--x-ink);
+        --x-shadow: 4px 5px 0 #3A304226;
+      }
+      body { background: var(--x-cream); color: var(--x-ink); font-family: var(--x-round); }
+      html[data-lang="zh"] [data-l="en"], html[data-lang="en"] [data-l="zh"] { display: none !important; }
+
+      /* Top bar */
+      .x-top { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 10px); z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 8px; border: var(--x-outline); border-radius: var(--r-pill); background: rgb(255 251 245 / 0.86); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--x-shadow); }
+      .x-brand { display: flex; align-items: center; gap: 8px; font: 800 15px/1 var(--x-head); text-decoration: none; flex: none; }
+      .x-brand { min-height: var(--tap); min-width: var(--tap); justify-content: center; }
+      .x-doi { min-width: 48px; justify-content: center; padding: 0 6px; }
+      .x-badges .x-doi { min-height: 48px; }
+      .x-avatar-s { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--x-pink), var(--x-lav) 55%, var(--x-sky)); border: 2px solid var(--x-ink); font: 900 12px/1 var(--x-round); }
+      .x-links { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+      .x-links::-webkit-scrollbar { display: none; }
+      .x-links a { flex: none; padding: 9px 12px; border-radius: var(--r-pill); font: 700 14px/1 var(--x-round); text-decoration: none; color: var(--x-ink-2); }
+      .x-links a:hover { background: var(--x-lemon); color: var(--x-ink); }
+      .x-lang { flex: none; margin-left: auto; display: flex; padding: 3px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); background: #fff; cursor: pointer; font: 800 13px/1 var(--x-round); color: var(--x-ink); }
+      .x-lang span { padding: 8px 11px; border-radius: var(--r-pill); transition: background var(--dur-quick) ease; }
+      html[data-lang="zh"] .x-lang .x-zh, html[data-lang="en"] .x-lang .x-en { background: var(--x-pink); }
+      @media (max-width: 599px) { .x-brand b { display: none; } .x-links a { min-height: var(--tap); display: flex; align-items: center; } .x-lang span { padding: 13px 12px; } }
+
+      /* Hero */
+      .x-hero { position: relative; overflow: hidden; border: var(--x-outline); border-radius: 40px; background: linear-gradient(160deg, #FFF4F8, var(--x-cream) 45%, #F1FAF6); box-shadow: var(--x-shadow); padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px); min-height: 520px; display: grid; align-content: center; }
+      .x-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .x-hero__copy { position: relative; display: grid; gap: 18px; max-width: 760px; }
+      .x-avatar { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--x-pink), var(--x-lav) 50%, var(--x-sky)); border: 3px solid var(--x-ink); box-shadow: var(--x-shadow); font: 900 28px/1 var(--x-round); letter-spacing: 0.02em; transform: rotate(-6deg); }
+      .x-hero h1 { font: 900 clamp(40px, 7vw, 76px)/1.05 var(--x-head); letter-spacing: -0.01em; }
+      .x-hero h1 em { font-style: normal; color: var(--x-pink-deep); }
+      .x-hero__sub { font: 600 clamp(15px, 1.6vw, 17px)/1.5 var(--x-round); color: var(--x-ink-2); max-width: 56ch; }
+      @media (min-width: 900px) {
+        .x-hero__copy { max-width: none; }
+        .x-hero__sub { max-width: none; white-space: nowrap; font-size: min(17px, 1.45vw); }
+      }
+      .x-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+      .x-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 22px; border: var(--x-outline); border-radius: var(--r-pill); background: #fff; color: var(--x-ink); font: 800 16px/1 var(--x-round); text-decoration: none; box-shadow: 3px 4px 0 var(--x-ink); cursor: pointer; transition: transform 220ms var(--x-bounce), box-shadow 220ms var(--x-bounce); }
+      .x-btn:hover { transform: translate(-1px, -3px) rotate(-1.5deg); box-shadow: 4px 7px 0 var(--x-ink); }
+      .x-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--x-ink); }
+      .x-btn--pink { background: var(--x-pink-deep); color: #fff; }
+      .x-btn--lav { background: var(--x-lav); }
+
+      /* Sections */
+      .x-sec { border-top: 0; padding-block: clamp(12px, 2vw, 24px) clamp(12px, 1.2vw, 16px); }
+      .x-sec .head { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px; }
+      .x-sec .head h2 { font: 900 clamp(28px, 4vw, 42px)/1.15 var(--x-head); }
+      .x-sec .head__eyebrow { display: inline-block; justify-self: start; padding: 6px 12px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); font: 800 13px/1 var(--x-round); color: var(--x-ink); background: var(--x-lemon); transform: rotate(-2deg); }
+      .x-sec .head__sub { justify-self: start; text-align: left; font: 600 17px/1.45 var(--x-round); color: var(--x-ink-2); max-width: 60ch; }
+
+      /* Stickers: numbers */
+      .x-nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+      .x-num { padding: 22px 18px; border: var(--x-outline); border-radius: 28px; box-shadow: var(--x-shadow); display: grid; gap: 6px; align-content: start; transition: transform 260ms var(--x-bounce); }
+      .x-num:nth-child(odd) { transform: rotate(-2deg); }
+      .x-num:nth-child(even) { transform: rotate(1.8deg); }
+      .x-num:hover { transform: translateY(-6px) rotate(0deg); }
+      .x-num b { font: 900 clamp(40px, 5vw, 56px)/1 var(--x-round); color: var(--x-pink-deep); }
+      .x-num:nth-child(even) b { color: var(--x-lav-deep); }
+      .x-num strong { font: 800 16px/1.3 var(--x-head); }
+      .x-num small { font: 600 13px/1.35 var(--x-round); color: var(--x-ink-2); }
+      @media (max-width: 899px) { .x-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x-num:last-child { grid-column: 1 / -1; } }
+
+      .x-bg-pink { background: var(--x-pink); } .x-bg-mint { background: var(--x-mint); } .x-bg-lav { background: var(--x-lav); }
+      .x-bg-lemon { background: var(--x-lemon); } .x-bg-sky { background: var(--x-sky); } .x-bg-peach { background: var(--x-peach); }
+
+      /* Research pills */
+      .x-focus { display: grid; gap: 14px; }
+      .x-pill { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 18px 26px; border: var(--x-outline); border-radius: var(--r-pill); box-shadow: var(--x-shadow); transition: transform 260ms var(--x-bounce); }
+      .x-pill:hover { transform: translateX(6px) rotate(-0.6deg); }
+      .x-pill h3 { font: 900 20px/1.25 var(--x-head); }
+      .x-pill h3 small { display: block; font: 700 13px/1.2 var(--x-round); color: var(--x-ink-2); }
+      .x-pill p { font: 600 16px/1.45 var(--x-round); }
+      .x-pill__ico { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 2px solid var(--x-ink); display: grid; place-items: center; font: 900 20px/1 var(--x-round); }
+      @media (max-width: 599px) { .x-pill { border-radius: 28px; padding: 18px; } .x-pill__ico { width: 44px; height: 44px; font-size: 17px; } }
+
+      /* Project cards */
+      .x-projects { display: grid; gap: 24px; }
+      .x-pgroup { display: grid; gap: 18px; }
+      .x-pgroup + .x-pgroup { margin-top: 40px; padding-top: 32px; border-top: 2px dashed var(--x-line); }
+      .x-subhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 900 clamp(20px, 2.6vw, 26px)/1.2 var(--x-head); }
+      .x-subtag { display: inline-block; padding: 5px 11px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); font: 800 12px/1 var(--x-round); color: var(--x-ink); }
+      .x-count { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); background: #fff; font: 800 13px/1 var(--x-round); color: var(--x-ink); }
+      .x-card { position: relative; padding: clamp(22px, 3.5vw, 36px); border: var(--x-outline); border-radius: 36px; background: #fff; box-shadow: 6px 8px 0 var(--x-c, var(--x-pink)); transition: transform 300ms var(--x-bounce), box-shadow 300ms var(--x-bounce); }
+      .x-card:hover { transform: translateY(-5px) rotate(-0.5deg); box-shadow: 8px 12px 0 var(--x-c, var(--x-pink)); }
+      .x-card__top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+      .x-card__badge { padding: 7px 14px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); background: var(--x-c); font: 900 15px/1 var(--x-round); transform: rotate(-3deg); }
+      .x-card__meta { font: 700 14px/1.4 var(--x-round); color: var(--x-ink-2); }
+      .x-card h3 { font: 900 clamp(24px, 3vw, 32px)/1.2 var(--x-head); margin-bottom: 14px; }
+      .x-solve { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 18px; border-radius: 22px; background: color-mix(in srgb, var(--x-c) 45%, #fff); margin-bottom: 16px; }
+      .x-solve b { padding: 5px 10px; border-radius: var(--r-pill); background: var(--x-ink); color: var(--x-cream); font: 800 12px/1.2 var(--x-round); white-space: nowrap; }
+      .x-solve p { font: 800 17px/1.45 var(--x-head); }
+      .x-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+      .x-stack li { padding: 7px 12px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); font: 700 13px/1 var(--x-round); background: var(--x-cream); }
+      .x-result { display: flex; gap: 10px; align-items: baseline; font: 700 16px/1.45 var(--x-round); margin-bottom: 14px; }
+      .x-result::before { content: "★"; color: var(--x-pink-deep); font-size: 18px; }
+      .x-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 18px; border: 2px dashed var(--x-ink); border-radius: var(--r-pill); font: 800 15px/1 var(--x-round); transition: background var(--dur-quick) ease; }
+      .x-more summary::-webkit-details-marker { display: none; }
+      .x-more summary::after { content: "+"; font: 900 18px/1 var(--x-round); transition: transform 260ms var(--x-bounce); }
+      .x-more[open] summary::after { transform: rotate(45deg); }
+      .x-more summary:hover { background: var(--x-lemon); }
+      .x-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: f; }
+      .x-flow li { position: relative; counter-increment: f; padding: 40px 16px 16px; border: 2px solid var(--x-ink); border-radius: 22px; background: var(--x-cream); font: 600 14px/1.45 var(--x-round); }
+      .x-flow li::before { content: counter(f); position: absolute; top: 10px; left: 14px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--x-c); border: 2px solid var(--x-ink); font: 900 12px/1 var(--x-round); }
+      .x-flow li b { display: block; font: 800 15px/1.3 var(--x-head); margin-bottom: 4px; }
+      .x-more[open] .x-flow li { animation: x-pop 420ms var(--x-bounce) both; }
+      .x-more[open] .x-flow li:nth-child(2) { animation-delay: 60ms; } .x-more[open] .x-flow li:nth-child(3) { animation-delay: 120ms; }
+      .x-more[open] .x-flow li:nth-child(4) { animation-delay: 180ms; } .x-more[open] .x-flow li:nth-child(5) { animation-delay: 240ms; }
+      .x-more[open] .x-flow li:nth-child(6) { animation-delay: 300ms; }
+      .x-card__sum { font: 600 16px/1.5 var(--x-round); color: var(--x-ink-2); margin-bottom: 16px; max-width: 70ch; }
+      .x-shot { margin: 0 0 18px; padding: clamp(10px, 2vw, 18px); border: 2px solid var(--x-ink); border-radius: 28px; background: linear-gradient(135deg, var(--x-lav), var(--x-sky) 50%, var(--x-mint)); }
+      .x-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 2px solid var(--x-ink); }
+      .x-stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
+      .x-stickers li { padding: 14px 16px; border: 2px solid var(--x-ink); border-radius: 22px; box-shadow: 3px 4px 0 var(--x-ink); display: grid; gap: 4px; font: 700 14px/1.35 var(--x-round); }
+      .x-stickers li:nth-child(odd) { transform: rotate(-1.5deg); } .x-stickers li:nth-child(even) { transform: rotate(1.2deg); }
+      .x-stickers b { font: 900 clamp(24px, 3vw, 30px)/1 var(--x-round); color: var(--x-pink-deep); }
+      .x-stickers li:nth-child(even) b { color: var(--x-lav-deep); }
+      .x-extra { margin: 14px 0 0; padding-left: 20px; font: 600 14px/1.5 var(--x-round); display: grid; gap: 4px; }
+      .x-card .x-ctas { margin-top: 18px; }
+      @keyframes x-pop { from { opacity: 0; transform: scale(0.85) translateY(10px); } to { opacity: 1; transform: none; } }
+
+      /* Publications */
+      .x-pubs { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; position: relative; }
+      .x-pubs::before { content: ""; position: absolute; left: 15px; top: 12px; bottom: 12px; border-left: 3px dotted var(--x-lav-deep); opacity: 0.45; }
+      .x-pubs li { position: relative; padding: 0 0 22px 48px; }
+      .x-pubs li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--x-ink); background: var(--x-c, var(--x-pink)); }
+      .x-pub { padding: 20px 22px; border: var(--x-outline); border-radius: 26px; background: #fff; box-shadow: var(--x-shadow); transition: transform 260ms var(--x-bounce); }
+      .x-pub:hover { transform: translateY(-4px) rotate(0.4deg); }
+      .x-pub__venue { font: 900 18px/1.3 var(--x-head); color: var(--x-lav-deep); margin-bottom: 4px; }
+      .x-pub__title { font: 800 17px/1.4 var(--x-head); margin-bottom: 6px; }
+      .x-pub__auth { font: 600 14px/1.45 var(--x-round); color: var(--x-ink-2); }
+      .x-pub__auth u { text-decoration-color: var(--x-pink-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 800; color: var(--x-ink); }
+      .x-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+      .x-badge { padding: 6px 11px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); font: 800 12px/1 var(--x-round); }
+      .x-badge:nth-child(odd) { transform: rotate(-2deg); } .x-badge:nth-child(even) { transform: rotate(1.5deg); }
+      .x-doi { font: 700 14px/1.2 var(--x-round); color: var(--x-pink-deep); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); }
+
+      /* Skills */
+      #skills .head { margin-bottom: 16px; }
+      .x-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+      .x-skill { padding: 26px; border: var(--x-outline); border-radius: 32px; box-shadow: var(--x-shadow); transition: transform 280ms var(--x-bounce); }
+      .x-skill:nth-child(1) { transform: rotate(-1.5deg); } .x-skill:nth-child(3) { transform: rotate(1.5deg); } .x-skill:nth-child(4) { transform: rotate(-1deg); }
+      .x-skill:hover { transform: translateY(-6px) rotate(0deg); }
+      .x-skill h3 { font: 900 21px/1.25 var(--x-head); margin-bottom: 14px; }
+      .x-skill ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .x-skill li { padding: 8px 12px; border-radius: var(--r-pill); background: rgb(255 255 255 / 0.75); border: 2px solid var(--x-ink); font: 700 14px/1.2 var(--x-round); }
+      @media (max-width: 1199px) { .x-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 639px) { .x-skills { grid-template-columns: 1fr; } }
+
+      /* Honors wall */
+      #honors .head { margin-bottom: 16px; }
+      .x-wall { display: flex; flex-wrap: wrap; gap: 16px 14px; margin: 0; padding: 8px 0; list-style: none; }
+      .x-wall li { padding: 14px 18px; border: var(--x-outline); border-radius: 22px; box-shadow: var(--x-shadow); font: 700 15px/1.35 var(--x-round); max-width: 100%; transition: transform 260ms var(--x-bounce); }
+      .x-wall li b { display: block; font: 900 18px/1.25 var(--x-head); }
+      .x-wall li:nth-child(3n+1) { transform: rotate(-2.5deg); } .x-wall li:nth-child(3n+2) { transform: rotate(1.5deg); } .x-wall li:nth-child(3n) { transform: rotate(-0.8deg); }
+      .x-wall li:hover { transform: scale(1.05) rotate(0deg); }
+      .x-wall li.x-big { padding: 20px 24px; }
+      .x-wall li.x-big b { font-size: 26px; color: var(--x-pink-deep); }
+
+      /* Education */
+      .x-edu .timeline__when { font: 800 15px/1.3 var(--x-round); }
+      .x-edu .timeline__what { font: 700 16px/1.4 var(--x-head); }
+      .x-edu .timeline__what small { display: block; font: 600 14px/1.4 var(--x-round); color: var(--x-ink-2); }
+      .x-edu .timeline > li.is-current .timeline__when::before { background: var(--x-pink-deep); box-shadow: 0 0 0 4px var(--x-pink); }
+      .x-edu .timeline { padding: 24px 26px; border: var(--x-outline); border-radius: 30px; background: #fff; box-shadow: var(--x-shadow); }
+      .x-edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+      .x-edu-grid > .timeline { align-content: start; }
+      .x-edu-card { display: grid; align-content: start; gap: 16px; padding: 24px 26px; border: var(--x-outline); border-radius: 30px; background: #F1FAF6; box-shadow: var(--x-shadow); }
+      .x-edu-card .timeline { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+      .x-edu-tag { justify-self: start; margin: 0; padding: 7px 14px; border: 2px solid var(--x-ink); border-radius: var(--r-pill); background: var(--x-mint); box-shadow: 2px 3px 0 var(--x-ink); font: 800 14px/1.2 var(--x-head); transform: rotate(-2deg); }
+      .x-edu-card .timeline__what p { margin: 6px 0 0; font: 600 14px/1.5 var(--x-round); color: var(--x-ink-2); }
+      @media (min-width: 900px) { .x-edu .timeline { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; } }
+      @media (max-width: 899px) { .x-edu-grid { grid-template-columns: 1fr; } }
+
+      /* Contact */
+      .x-contact { padding: clamp(28px, 5vw, 56px); border: var(--x-outline); border-radius: 40px; background: linear-gradient(135deg, var(--x-pink), var(--x-peach) 40%, var(--x-lemon) 70%, var(--x-mint)); box-shadow: 6px 8px 0 var(--x-ink); display: grid; gap: 18px; justify-items: start; }
+      .x-contact h2 { font: 900 clamp(28px, 4vw, 44px)/1.15 var(--x-head); }
+      .x-contact p { font: 700 17px/1.45 var(--x-round); }
+      .x-email { font: 900 clamp(24px, 5vw, 48px)/1.1 var(--x-round); letter-spacing: -0.01em; padding: 12px 18px; border-radius: 22px; background: rgb(255 255 255 / 0.8); border: 2px dashed var(--x-ink); user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; max-width: 100%; }
+      .x-copied { font: 800 14px/1.3 var(--x-round); min-height: 1.3em; }
+      .x-cmain { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+      .x-stick { position: relative; display: grid; gap: 18px; min-width: 0; width: 100%; padding: 8px 4px; }
+      .x-st { min-width: 0; padding: 18px 20px; border: var(--x-outline); border-radius: 26px; box-shadow: var(--x-shadow); display: flex; align-items: center; gap: 12px; font: 700 15px/1.35 var(--x-round); transition: scale 260ms var(--x-bounce), rotate 260ms var(--x-bounce), box-shadow 260ms var(--x-bounce); }
+      .x-st:hover { scale: 1.04; rotate: 0deg; box-shadow: 5px 9px 0 var(--x-ink); }
+      .x-st svg { flex: none; width: 28px; height: 28px; }
+      .x-st span, .x-st .x-st__h { overflow-wrap: anywhere; min-width: 0; }
+      .x-st--gh { background: var(--x-lav); flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px; rotate: -2.5deg; box-shadow: 5px 7px 0 var(--x-ink); }
+      .x-st--gh svg { width: 44px; height: 44px; }
+      .x-contact .x-st__l { font: 900 26px/1.1 var(--x-head); }
+      .x-contact .x-st__h { font: 700 16px/1.3 var(--x-round); color: var(--x-ink-2); }
+      .x-st--gh .x-btn { margin-top: 4px; }
+      .x-st--mail { background: var(--x-mint); rotate: 1.8deg; justify-self: end; max-width: 100%; }
+      .x-st--loc { background: var(--x-lemon); rotate: -1.2deg; justify-self: start; padding: 12px 18px; font-size: 14px; }
+      @media (min-width: 860px) {
+        .x-contact { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 56px); }
+        .x-contact .x-email { font-size: clamp(22px, 2.6vw, 34px); }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        @keyframes x-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+        .x-st { animation: x-float 5s ease-in-out infinite; }
+        .x-st--mail { animation-delay: -1.7s; animation-duration: 5.6s; }
+        .x-st--loc { animation-delay: -3.2s; animation-duration: 4.6s; }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-st { transition: none !important; animation: none !important; } }
+      .x-gh { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 2px solid var(--x-ink); border-radius: 50%; background: #fff; color: var(--x-ink); transition: background var(--dur-quick) ease; }
+      .x-gh:hover { background: var(--x-lav); }
+      .x-gh svg { width: 22px; height: 22px; }
+      .x-top .x-gh { margin-left: auto; }
+      .x-top .x-gh + .x-lang { margin-left: 0; }
+
+      .x-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-top: 24px; font: 600 14px/1.4 var(--x-round); color: var(--x-ink-2); }
+      .x-foot .badge { font-family: var(--x-round); }
+
+      /* Scroll-in bounce */
+      @media (prefers-reduced-motion: no-preference) {
+        .js .x-in { opacity: 0; translate: 0 28px; scale: 0.96; transition: opacity 500ms ease, translate 650ms var(--x-bounce), scale 650ms var(--x-bounce); }
+        .js .x-in.is-in { opacity: 1; translate: 0 0; scale: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-num, .x-pill, .x-card, .x-pub, .x-skill, .x-wall li, .x-btn { transition: none !important; }
+        .x-more[open] .x-flow li { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-top" aria-label="Site">
+        <a class="x-brand" href="#top"><span class="x-avatar-s" aria-hidden="true">MA</span><b><span data-l="zh">艾梦格</span><span data-l="en">Mengge Ai</span></b></a>
+        <nav class="x-links" aria-label="Sections">
+          <a href="#focus"><span data-l="zh">方向</span><span data-l="en">Focus</span></a>
+          <a href="#projects"><span data-l="zh">项目</span><span data-l="en">Projects</span></a>
+          <a href="#papers"><span data-l="zh">论文</span><span data-l="en">Papers</span></a>
+          <a href="#skills"><span data-l="zh">技能</span><span data-l="en">Skills</span></a>
+          <a href="#honors"><span data-l="zh">荣誉</span><span data-l="en">Honors</span></a>
+          <a href="#contact"><span data-l="zh">联系</span><span data-l="en">Contact</span></a>
+        </nav>
+        <a class="x-gh" href="https://github.com/nguyenthihongcuc218-source?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <button class="x-lang" id="x-lang" type="button" aria-label="切换语言 / Switch language"><span class="x-zh">中</span><span class="x-en">EN</span></button>
+      </header>
+
+      <main class="main">
+        <section class="x-hero" aria-labelledby="hero-title">
+          <canvas id="x-wave" aria-hidden="true"></canvas>
+          <div class="x-hero__copy">
+            <div class="x-avatar" aria-hidden="true">MA</div>
+            <h1 id="hero-title"><span data-l="zh">Hi，我是<em>艾梦格</em></span><span data-l="en">Hi, I'm <em>Mengge Ai</em></span></h1>
+            <p class="x-hero__sub"><span data-l="zh">西南民族大学 软件工程硕士（2024.09–至今）· 大模型 / RAG / 时间序列预测</span><span data-l="en">M.Eng. in Software Engineering, Southwest Minzu University (Sep 2024–present) · LLMs / RAG / time-series forecasting</span></p>
+            <div class="x-ctas">
+              <a class="x-btn x-btn--pink" href="#projects"><span data-l="zh">看项目</span><span data-l="en">See projects</span> →</a>
+              <a class="x-btn x-btn--lav" href="#contact"><span data-l="zh">联系我</span><span data-l="en">Contact</span> ✉</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="numbers" aria-label="Key numbers">
+          <div class="x-nums">
+            <div class="x-num x-bg-pink x-in"><b>2</b><strong><span data-l="zh">篇一作论文</span><span data-l="en">first-author papers</span></strong><small><span data-l="zh">另有 1 篇共同一作</span><span data-l="en">plus 1 co-first</span></small></div>
+            <div class="x-num x-bg-mint x-in"><b>1</b><strong><span data-l="zh">项发明专利</span><span data-l="en">invention patent</span></strong><small><span data-l="zh">已公布</span><span data-l="en">published</span></small></div>
+            <div class="x-num x-bg-lemon x-in"><b>2026</b><strong><span data-l="zh">国家奖学金</span><span data-l="en">National Scholarship</span></strong></div>
+            <div class="x-num x-bg-sky x-in"><b>IF 9.8</b><strong><span data-l="zh">中科院1区期刊审稿中</span><span data-l="en">CAS Q1 journal, under review</span></strong><small>IEEE TII</small></div>
+            <div class="x-num x-bg-peach x-in"><b>3×</b><strong><span data-l="zh">学业一等奖学金</span><span data-l="en">First-class academic scholarship</span></strong></div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="focus">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">研究方向</span><span data-l="en">Research focus</span></p>
+            <h2><span data-l="zh">研究与开发方向</span><span data-l="en">Research &amp; Development Areas</span></h2>
+            <p class="head__sub"><span data-l="zh">我做过的三个方向</span><span data-l="en">Three areas I've worked on</span></p>
+          </div>
+          <div class="x-focus">
+            <div class="x-pill x-bg-sky x-in"><span class="x-pill__ico" aria-hidden="true">∿</span><h3><span data-l="zh">时间序列预测</span><span data-l="en">Time-series forecasting</span></h3><p><span data-l="zh">多尺度特征 + 时间相位建模，提升长时序电力负荷预测精度。</span><span data-l="en">Multi-scale features + temporal phase modeling for more accurate long-horizon power load forecasts.</span></p></div>
+            <div class="x-pill x-bg-pink x-in"><span class="x-pill__ico" aria-hidden="true">◎</span><h3><span data-l="zh">RAG + 大模型事件检测</span><span data-l="en">LLM event detection with RAG</span></h3><p><span data-l="zh">检索历史事件 + 大模型关系推理，无监督发现社交媒体新事件。</span><span data-l="en">Retrieve past events + LLM relation reasoning to discover new social-media events without supervision.</span></p></div>
+            <div class="x-pill x-bg-mint x-in"><span class="x-pill__ico" aria-hidden="true">▶</span><h3><span data-l="zh">AI 短视频自动剪辑</span><span data-l="en">AI short-video auto-editing</span></h3><p><span data-l="zh">台词理解 + 镜头检索匹配 + 自动配音字幕，一键批量出片。</span><span data-l="en">Script understanding, shot matching, auto voice and subtitles, batch export.</span></p></div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="projects">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">项目</span><span data-l="en">Projects</span></p>
+          </div>
+          <div class="x-pgroup" id="projects-research">
+          <h3 class="x-subhead"><span class="x-subtag x-bg-pink"><span data-l="zh">科研</span><span data-l="en">Research</span></span><span data-l="zh">科研项目</span><span data-l="en">Research Projects</span><span class="x-count">2</span></h3>
+          <div class="x-projects">
+            <article class="x-card x-in" style="--x-c: var(--x-pink)">
+              <div class="x-card__top">
+                <span class="x-card__badge">R³SED</span>
+                <span class="x-card__meta"><span data-l="zh">智慧城市网信治理关键技术及应用示范项目 · 研究员 · 2025.03–至今</span><span data-l="en">Smart-city cyberspace governance key technologies &amp; demonstration project · Researcher · Mar 2025–present</span></span>
+              </div>
+              <h3><span data-l="zh">无监督社交事件检测</span><span data-l="en">Unsupervised social event detection</span></h3>
+              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">社交媒体消息流重复多，单靠语义相似度容易把后续消息误判为新事件。</span><span data-l="en">Social-media streams are full of repeats; semantic similarity alone mistakes follow-up posts for new events.</span></p></div>
+              <ul class="x-stack"><li>DeepSeek-R1 32B</li><li>RAG</li><li><span data-l="zh">语义向量检索</span><span data-l="en">Semantic vector search</span></li><li>ChromaDB</li><li><span data-l="zh">流式文本处理</span><span data-l="en">Streaming text</span></li><li>Jaccard</li><li><span data-l="zh">指数退避</span><span data-l="en">Exponential backoff</span></li></ul>
+              <p class="x-result"><span><span data-l="zh">在 Event2012、Event2018 上做基线对比与消融实验；论文被 BlockSys 2026 录用。</span><span data-l="en">Baseline comparisons and ablations on Event2012 and Event2018; paper accepted at BlockSys 2026.</span></span></p>
+              <details class="x-more">
+                <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
+                <ol class="x-flow">
+                  <li><b><span data-l="zh">检索匹配</span><span data-l="en">Retrieve</span></b><span data-l="zh">新消息先检索匹配历史事件</span><span data-l="en">Match each new post against past events</span></li>
+                  <li><b><span data-l="zh">时间窗口</span><span data-l="en">Time window</span></b><span data-l="zh">未匹配消息经时间滑动窗口选出近期活跃事件</span><span data-l="en">Unmatched posts pick recently active events via a sliding time window</span></li>
+                  <li><b><span data-l="zh">大模型推理</span><span data-l="en">LLM reasoning</span></b><span data-l="zh">DeepSeek-R1 32B 判断归入已有事件或新建</span><span data-l="en">DeepSeek-R1 32B decides: join an existing event or create one</span></li>
+                  <li><b><span data-l="zh">去重缓冲</span><span data-l="en">Diversity buffer</span></b><span data-l="zh">信息多样性缓冲（Jaccard 去重）+ 指数退避阈值</span><span data-l="en">Information-diversity buffer (Jaccard dedup) + exponential-backoff threshold</span></li>
+                  <li><b><span data-l="zh">动态更新</span><span data-l="en">Update</span></b><span data-l="zh">更新事件标题、关键词和向量</span><span data-l="en">Refresh event titles, keywords and vectors</span></li>
+                </ol>
+              </details>
+            </article>
+
+            <article class="x-card x-in" style="--x-c: var(--x-sky)">
+              <div class="x-card__top">
+                <span class="x-card__badge">TSAE</span>
+                <span class="x-card__meta"><span data-l="zh">电力通信网多维度风险评估和智能预警关键技术研究及应用 · 研究员 · 2024.11–2026.07</span><span data-l="en">Multi-dimensional risk assessment &amp; intelligent early warning for power communication networks · Researcher · Nov 2024–Jul 2026</span></span>
+              </div>
+              <h3><span data-l="zh">电力负荷长时序预测</span><span data-l="en">Long-horizon power load forecasting</span></h3>
+              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">局部波动细节容易丢失，相似负荷模式在不同时间难以区分。</span><span data-l="en">Local fluctuations get lost, and similar load patterns at different times are hard to tell apart.</span></p></div>
+              <ul class="x-stack"><li>Python</li><li>PyTorch</li><li>Transformer</li><li>Time2Vec</li><li><span data-l="zh">多尺度卷积</span><span data-l="en">Multi-scale conv</span></li><li>CUDA</li></ul>
+              <p class="x-result"><span><span data-l="zh">提升长时序预测精度；ICIC 2026 论文 1 篇 + 发明专利 1 项。</span><span data-l="en">Higher long-horizon accuracy; 1 ICIC 2026 paper + 1 invention patent.</span></span></p>
+              <details class="x-more">
+                <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
+                <ol class="x-flow">
+                  <li><b><span data-l="zh">数据准备</span><span data-l="en">Data prep</span></b><span data-l="zh">标准化与时间特征构建（IRON + 5 个公开数据集）</span><span data-l="en">Normalization and time features (IRON + 5 public datasets)</span></li>
+                  <li><b>AFFM</b><span data-l="zh">自适应频率感知滤波：多尺度卷积，按能量加权</span><span data-l="en">Adaptive frequency-aware filtering: multi-scale convs, energy-weighted</span></li>
+                  <li><b>EPA</b><span data-l="zh">能量调制相位感知编码：Time2Vec + 时间相位偏置</span><span data-l="en">Energy-modulated phase-aware encoding: Time2Vec + temporal phase bias</span></li>
+                  <li><b><span data-l="zh">预测</span><span data-l="en">Forecast</span></b><span data-l="zh">Transformer 输出长时序预测</span><span data-l="en">A Transformer produces the long-horizon forecast</span></li>
+                </ol>
+              </details>
+            </article>
+          </div>
+          </div>
+
+          <div class="x-pgroup" id="projects-vibe">
+          <h3 class="x-subhead"><span class="x-subtag x-bg-mint">Vibe Coding</span><span data-l="zh">Vibe Coding 项目</span><span data-l="en">Vibe Coding Projects</span><span class="x-count">1</span></h3>
+          <div class="x-projects">
+            <article class="x-card x-in" style="--x-c: var(--x-mint)">
+              <div class="x-card__top">
+                <span class="x-card__badge">LensFlow</span>
+                <span class="x-card__meta"><span data-l="zh">开发人</span><span data-l="en">Developer</span></span>
+              </div>
+              <h3><span data-l="zh">镜流 LensFlow · AI 短视频自动剪辑工作台</span><span data-l="en">LensFlow · AI short-video auto-editing studio</span></h3>
+              <p class="x-card__sum"><span data-l="zh">按文件夹整理素材 + 一段口播台词，自动逐句匹配镜头、配音、烧录字幕，批量导出竖屏短视频，全程本地运行。</span><span data-l="en">Organise footage in folders, give a voice-over script, and it matches shots line by line, adds voice and subtitles, and batch-exports vertical videos — all running locally.</span></p>
+              <figure class="x-shot"><img src="lensflow_story.jpg" alt="LensFlow workbench, storyboard step" width="1440" height="900" loading="lazy" /></figure>
+              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">带货短视频要从大量素材里逐句挑镜头、配音、加字幕，人工剪辑慢。</span><span data-l="en">Picking shots line-by-line from large footage libraries, then voicing and subtitling product videos by hand is slow.</span></p></div>
+              <ul class="x-stickers">
+                <li class="x-bg-mint"><b>14/14</b><span data-l="zh">演示镜头全部匹配</span><span data-l="en">shots matched in demo</span></li>
+                <li class="x-bg-lemon"><b>≈45 <span data-l="zh">秒</span><span data-l="en">s</span></b><span data-l="zh">出一条 30 秒成片</span><span data-l="en">to produce a 30 s video</span></li>
+                <li class="x-bg-sky"><b>1080×1920</b><span data-l="zh">竖屏带配音字幕</span><span data-l="en">vertical, with voice &amp; subtitles</span></li>
+                <li class="x-bg-pink"><b>0</b><span data-l="zh">上传，素材只留本机</span><span data-l="en">uploads, footage stays local</span></li>
+              </ul>
+              <ul class="x-stack"><li>FastAPI</li><li><span data-l="zh">原生 JS 前端</span><span data-l="en">Vanilla JS front end</span></li><li><span data-l="zh">DeepSeek / OpenAI 兼容 LLM</span><span data-l="en">DeepSeek / OpenAI-compatible LLM</span></li><li>Whisper / FunASR</li><li>Edge TTS</li><li>FFmpeg</li><li>SQLite</li></ul>
+              <details class="x-more">
+                <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
+                <ol class="x-flow">
+                  <li><b><span data-l="zh">扫描素材</span><span data-l="en">Scan footage</span></b><span data-l="zh">只读，文件夹即标签</span><span data-l="en">Read-only; folders are the tags</span></li>
+                  <li><b><span data-l="zh">台词</span><span data-l="en">Script</span></b><span data-l="zh">AI 生成或粘贴，自动拆句为画面意图</span><span data-l="en">AI-written or pasted, split into per-line visual intents</span></li>
+                  <li><b><span data-l="zh">分镜匹配</span><span data-l="en">Shot matching</span></b><span data-l="zh">规则粗筛 Top 30 + 大模型精排，每句 3 个候选及理由</span><span data-l="en">Rule-based Top 30 shortlist + LLM re-ranking; 3 candidates per line, with reasons</span></li>
+                  <li><b><span data-l="zh">质检</span><span data-l="en">QA</span></b><span data-l="zh">匹配率、重复、时长</span><span data-l="en">Match rate, repeats, duration</span></li>
+                  <li><b><span data-l="zh">渲染</span><span data-l="en">Render</span></b><span data-l="zh">Edge TTS 配音、字幕、BGM、FFmpeg 导出</span><span data-l="en">Edge TTS voice, subtitles, BGM, FFmpeg export</span></li>
+                  <li><b><span data-l="zh">报告</span><span data-l="en">Report</span></b><span data-l="zh">输出本次出片报告</span><span data-l="en">A report for each run</span></li>
+                </ol>
+                <ul class="x-extra">
+                  <li><span data-l="zh">人工改选写入本地反馈库，越用越懂偏好。</span><span data-l="en">Manual picks go into a local feedback store, so it learns your preferences over time.</span></li>
+                  <li><span data-l="zh">网页 / 命令行 / 监听文件夹三种自动化入口，失败可重试、重启不丢任务。</span><span data-l="en">Three automation entry points (web, CLI, watched folder); failed jobs can be retried and nothing is lost on restart.</span></li>
+                </ul>
+              </details>
+              <div class="x-ctas">
+                <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/LensFlow/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
+                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/LensFlow" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
+              </div>
+            </article>
+          </div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="papers">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">论文与专利</span><span data-l="en">Papers &amp; patent</span></p>
+            <h2><span data-l="zh">2 篇一作、1 篇共一、1 项专利</span><span data-l="en">2 first-author papers, 1 co-first, 1 patent</span></h2>
+            <p class="head__sub"><span data-l="zh">其中一篇投在 IF 9.8 的中科院1区期刊 IEEE TII，正在审稿。</span><span data-l="en">One is under review at IEEE TII, a CAS Q1 journal with IF 9.8.</span></p>
+          </div>
+          <ol class="x-pubs">
+            <li class="x-in" style="--x-c: var(--x-pink)">
+              <div class="x-pub">
+                <p class="x-pub__venue">ICIC 2026 · LNCS vol. 16644, pp. 337–349</p>
+                <p class="x-pub__title">A Temporal-Structure-Aware Enhancement Method for Industrial Process Forecasting</p>
+                <p class="x-pub__auth"><u>Mengge Ai</u>, Lei Wang, et al.</p>
+                <div class="x-badges">
+                  <span class="x-badge x-bg-pink"><span data-l="zh">第一作者</span><span data-l="en">First author</span></span>
+                  <span class="x-badge x-bg-lav">CCF-C</span>
+                  <span class="x-badge x-bg-mint"><span data-l="zh">已发表</span><span data-l="en">Published</span></span>
+                  <a class="x-doi" href="https://doi.org/10.1007/978-981-92-3384-7_29" target="_blank" rel="noopener">DOI ↗</a>
+                </div>
+              </div>
+            </li>
+            <li class="x-in" style="--x-c: var(--x-sky)">
+              <div class="x-pub">
+                <p class="x-pub__venue">IEEE Transactions on Industrial Informatics</p>
+                <p class="x-pub__title">A Lag-Aligned Temporal Differential Method for Industrial Multivariate Time Series Forecasting</p>
+                <p class="x-pub__auth"><u>Mengge Ai</u>, Lei Wang, et al.</p>
+                <div class="x-badges">
+                  <span class="x-badge x-bg-pink"><span data-l="zh">第一作者</span><span data-l="en">First author</span></span>
+                  <span class="x-badge x-bg-lemon">IF 9.8</span>
+                  <span class="x-badge x-bg-sky"><span data-l="zh">中科院1区</span><span data-l="en">CAS Q1</span></span>
+                  <span class="x-badge x-bg-peach"><span data-l="zh">审稿中</span><span data-l="en">Under review</span></span>
+                </div>
+              </div>
+            </li>
+            <li class="x-in" style="--x-c: var(--x-lav)">
+              <div class="x-pub">
+                <p class="x-pub__venue">BlockSys 2026</p>
+                <p class="x-pub__title">R3SED: Unsupervised Social Event Detection via Retrieval-augmented Event Relation Reasoning</p>
+                <p class="x-pub__auth">Ruiteng Yan*, <u>Mengge Ai*</u>, et al.</p>
+                <div class="x-badges">
+                  <span class="x-badge x-bg-pink"><span data-l="zh">共同第一作者</span><span data-l="en">Co-first author</span></span>
+                  <span class="x-badge x-bg-lav">CCF-C</span>
+                  <span class="x-badge x-bg-mint"><span data-l="zh">已录用</span><span data-l="en">Accepted</span></span>
+                </div>
+              </div>
+            </li>
+            <li class="x-in" style="--x-c: var(--x-mint)">
+              <div class="x-pub">
+                <p class="x-pub__venue"><span data-l="zh">发明专利 · 申请公布号 CN122432617A</span><span data-l="en">Invention patent · Publication No. CN122432617A</span></p>
+                <p class="x-pub__title"><span data-l="zh">一种基于时间结构感知增强的工业电力时间序列预测方法</span><span data-l="en">An industrial power time-series forecasting method based on temporal-structure-aware enhancement</span></p>
+                <p class="x-pub__auth"><span data-l="zh"><u>艾梦格</u>等</span><span data-l="en"><u>Mengge Ai</u>, et al.</span></p>
+                <div class="x-badges">
+                  <span class="x-badge x-bg-pink"><span data-l="zh">第一发明人</span><span data-l="en">First inventor</span></span>
+                  <span class="x-badge x-bg-mint"><span data-l="zh">已公布</span><span data-l="en">Published</span></span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section x-sec" id="skills">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">技能</span><span data-l="en">Skills</span></p>
+          </div>
+          <div class="x-skills">
+            <div class="x-skill x-bg-lav x-in">
+              <h3><span data-l="zh">深度学习与时序建模</span><span data-l="en">Deep Learning &amp; Time Series</span></h3>
+              <ul><li>PyTorch</li><li>Transformer</li><li>Time2Vec</li><li><span data-l="zh">多尺度卷积</span><span data-l="en">Multi-scale CNN</span></li><li><span data-l="zh">时间序列预测</span><span data-l="en">Time-series forecasting</span></li><li><span data-l="zh">CUDA / GPU 训练</span><span data-l="en">CUDA / GPU training</span></li></ul>
+            </div>
+            <div class="x-skill x-bg-peach x-in">
+              <h3><span data-l="zh">大模型与 RAG</span><span data-l="en">LLMs &amp; RAG</span></h3>
+              <ul><li>DeepSeek-R1</li><li>RAG</li><li><span data-l="zh">语义向量检索</span><span data-l="en">Semantic retrieval</span></li><li>ChromaDB</li><li><span data-l="zh">LLM 关系推理</span><span data-l="en">LLM relation reasoning</span></li><li><span data-l="zh">无监督事件检测</span><span data-l="en">Unsupervised event detection</span></li></ul>
+            </div>
+            <div class="x-skill x-bg-mint x-in">
+              <h3><span data-l="zh">应用与工程开发</span><span data-l="en">Applied Engineering</span></h3>
+              <ul><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQLite</li><li>Whisper / FunASR</li><li>Edge TTS</li><li>FFmpeg</li></ul>
+            </div>
+            <div class="x-skill x-bg-sky x-in">
+              <h3><span data-l="zh">科研方法</span><span data-l="en">Research Methods</span></h3>
+              <ul><li><span data-l="zh">基线对比实验</span><span data-l="en">Baseline comparison</span></li><li><span data-l="zh">消融实验</span><span data-l="en">Ablation study</span></li><li><span data-l="zh">论文写作</span><span data-l="en">Paper writing</span></li><li><span data-l="zh">专利申请</span><span data-l="en">Patent filing</span></li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="honors">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">荣誉</span><span data-l="en">Honors</span></p>
+          </div>
+          <ul class="x-wall">
+            <li class="x-big x-bg-lemon x-in"><b><span data-l="zh">国家奖学金</span><span data-l="en">National Scholarship</span></b>2026</li>
+            <li class="x-big x-bg-pink x-in"><b>×3</b><span data-l="zh">学业一等奖学金（硕士）</span><span data-l="en">First-class academic scholarship (master's)</span></li>
+            <li class="x-bg-mint x-in"><b><span data-l="zh">优秀研究生</span><span data-l="en">Outstanding Graduate Student</span></b><span data-l="zh">2024–2025 学年</span><span data-l="en">2024–2025</span></li>
+            <li class="x-bg-sky x-in"><b><span data-l="zh">省二等奖</span><span data-l="en">Provincial 2nd Prize</span></b><span data-l="zh">2026 第八届全球校园人工智能算法精英大赛</span><span data-l="en">8th Global Campus AI Algorithm Elite Competition, 2026</span></li>
+            <li class="x-bg-lav x-in"><b><span data-l="zh">省三等奖</span><span data-l="en">Provincial 3rd Prize</span></b><span data-l="zh">2025 第七届全球校园人工智能算法精英大赛</span><span data-l="en">7th Global Campus AI Algorithm Elite Competition, 2025</span></li>
+            <li class="x-bg-peach x-in"><b><span data-l="zh">省二等奖</span><span data-l="en">Provincial 2nd Prize</span></b><span data-l="zh">正大杯第十六届全国大学生市场调查与分析大赛</span><span data-l="en">16th Zhengda Cup National Market Survey &amp; Analysis Competition</span></li>
+            <li class="x-bg-lemon x-in"><b>CET-6</b></li>
+            <li class="x-bg-mint x-in"><b>×2</b><span data-l="zh">本科学业一等奖学金</span><span data-l="en">First-class scholarship (undergraduate)</span></li>
+            <li class="x-bg-pink x-in"><b><span data-l="zh">优秀毕业论文</span><span data-l="en">Outstanding Thesis</span></b></li>
+          </ul>
+        </section>
+
+        <section class="section x-sec x-edu" id="education">
+          <div class="head">
+            <p class="head__eyebrow"><span data-l="zh">教育与校园经历</span><span data-l="en">Education &amp; Campus</span></p>
+          </div>
+          <div class="x-edu-grid">
+          <ol class="timeline x-in">
+            <li class="is-current">
+              <p class="timeline__when"><span data-l="zh">2024.09–至今</span><span data-l="en">Sep 2024–now</span></p>
+              <div class="timeline__what"><span data-l="zh">西南民族大学</span><span data-l="en">Southwest Minzu University</span><small><span data-l="zh">软件工程（硕士）</span><span data-l="en">Software Engineering (Master's)</span></small></div>
+            </li>
+            <li>
+              <p class="timeline__when"><span data-l="zh">2020.09–2024.06</span><span data-l="en">Sep 2020–Jun 2024</span></p>
+              <div class="timeline__what"><span data-l="zh">郑州工商学院</span><span data-l="en">Zhengzhou Technology and Business University</span><small><span data-l="zh">计算机科学与技术（学士）</span><span data-l="en">Computer Science and Technology (Bachelor's)</span></small></div>
+            </li>
+          </ol>
+          <div class="x-edu-card x-in">
+            <h3 class="x-edu-tag"><span data-l="zh">校园经历</span><span data-l="en">Campus Experience</span></h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline__when"><span data-l="zh">2025.09–2025.12</span><span data-l="en">Sep–Dec 2025</span></p>
+                <div class="timeline__what"><span data-l="zh">办公室助管</span><span data-l="en">Office Assistant</span><small><span data-l="zh">西南民族大学计算机学院（软件学院）</span><span data-l="en">School of Computer Science (School of Software), Southwest Minzu University</span></small><p><span data-l="zh">协助办公室老师处理日常办公事务和材料整理，重点完成学院档案的梳理、分类与归档。</span><span data-l="en">Assisted with daily office affairs and document organisation, focusing on sorting, classifying and archiving the school's records.</span></p></div>
+              </li>
+            </ol>
+          </div>
+          </div>
+        </section>
+
+        <section class="section x-sec" id="contact" aria-labelledby="contact-title">
+          <div class="x-contact x-in">
+            <div class="x-cmain">
+              <h2 id="contact-title"><span data-l="zh">欢迎联系我 👋</span><span data-l="en">Get in touch 👋</span></h2>
+              <p><span data-l="zh">邮件或 GitHub 都能找到我。</span><span data-l="en">Find me by email or on GitHub.</span></p>
+              <p class="x-email" id="x-email">15239406329@163.com</p>
+              <div class="x-ctas">
+                <button class="x-btn x-btn--pink" type="button" id="x-copy"><span data-l="zh">复制邮箱</span><span data-l="en">Copy email</span></button>
+                <a class="x-btn" href="mailto:15239406329@163.com"><span data-l="zh">写邮件</span><span data-l="en">Send an email</span> ✉</a>
+              </div>
+              <p class="x-copied" id="x-copied" aria-live="polite"></p>
+            </div>
+            <div class="x-stick">
+              <div class="x-st x-st--gh">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.290 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.640-.89-3.640-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.650 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <p class="x-st__l">GitHub</p>
+                <p class="x-st__h">nguyenthihongcuc218-source</p>
+                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source?tab=repositories" target="_blank" rel="noopener"><span data-l="zh">看我的仓库 ↗</span><span data-l="en">View repositories ↗</span></a>
+              </div>
+              <div class="x-st x-st--mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                <span>15239406329@163.com</span>
+              </div>
+              <div class="x-st x-st--loc">
+                <span><span data-l="zh">📍 西南民族大学 · 成都</span><span data-l="en">📍 Southwest Minzu University · Chengdu</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        /* Language toggle */
+        var titles = { zh: "艾梦格 个人作品集", en: "Mengge Ai · Portfolio" };
+        function setLang(l) {
+          root.setAttribute("data-lang", l);
+          root.setAttribute("lang", l === "zh" ? "zh-CN" : "en");
+          document.title = titles[l];
+          var b = document.getElementById("x-lang");
+          b.setAttribute("aria-label", l === "zh" ? "Switch to English" : "切换到中文");
+          var c = document.getElementById("x-copied"); if (c) c.textContent = "";
+        }
+        document.getElementById("x-lang").addEventListener("click", function () {
+          setLang(root.getAttribute("data-lang") === "zh" ? "en" : "zh");
+        });
+        setLang("zh");
+
+        /* Copy email, with a select-text fallback */
+        var email = "15239406329@163.com";
+        var note = document.getElementById("x-copied");
+        function say(zh, en) { note.textContent = root.getAttribute("data-lang") === "zh" ? zh : en; }
+        function selectEmail() {
+          var el = document.getElementById("x-email"), r = document.createRange();
+          r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        }
+        function fallback() {
+          selectEmail();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          if (ok) say("已复制 ✓", "Copied ✓");
+          else say("已选中邮箱，按 Ctrl/⌘ + C 复制", "Email selected — press Ctrl/⌘ + C to copy");
+        }
+        document.getElementById("x-copy").addEventListener("click", function () {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(function () { say("已复制 ✓", "Copied ✓"); }, fallback);
+          } else fallback();
+        });
+
+        /* Bounce in on scroll */
+        var items = [].slice.call(document.querySelectorAll(".x-in"));
+        if (reduce.matches || !("IntersectionObserver" in window)) {
+          items.forEach(function (el) { el.classList.add("is-in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+            });
+          }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+          items.forEach(function (el, i) {
+            var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+            el.style.transitionDelay = Math.min(sib, 6) * 70 + "ms";
+            io.observe(el);
+          });
+        }
+
+        /* Hero: a scrolling time series with event bubbles at its peaks */
+        var cv = document.getElementById("x-wave");
+        var ctx = cv.getContext("2d");
+        var W = 0, H = 0, dpr = 1, t = 0, raf = 0;
+        var colors = ["#F8C8DC", "#B8E6D3", "#D4C4F0", "#FFF1A8", "#BDE0FE", "#FFD6BA"];
+        function size() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = cv.clientWidth; H = cv.clientHeight;
+          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        function y(x, off, base, amp) {
+          var u = (x + off) / 120;
+          return base - amp * (Math.sin(u) * 0.6 + Math.sin(u * 0.47 + 1.3) * 0.3 + Math.sin(u * 2.1 + 0.5) * 0.1);
+        }
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          var base = H * 0.72, amp = Math.min(H * 0.13, 70), off = t;
+          /* second faint series */
+          ctx.beginPath();
+          for (var x = 0; x <= W; x += 4) { var yy = y(x, off * 0.7 + 400, base + 28, amp * 0.7); x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); }
+          ctx.strokeStyle = "rgba(106,75,176,0.18)"; ctx.lineWidth = 2; ctx.stroke();
+          /* main series with a soft wash */
+          ctx.beginPath();
+          for (x = 0; x <= W; x += 4) { yy = y(x, off, base, amp); x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); }
+          ctx.strokeStyle = "rgba(176,58,110,0.42)"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.stroke();
+          ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+          var g = ctx.createLinearGradient(0, base - amp, 0, H);
+          g.addColorStop(0, "rgba(248,200,220,0.35)"); g.addColorStop(1, "rgba(248,200,220,0)");
+          ctx.fillStyle = g; ctx.fill();
+          /* peaks become event bubbles */
+          var peaks = [];
+          for (x = 6; x <= W - 6; x += 3) {
+            var a = y(x - 3, off, base, amp), b = y(x, off, base, amp), c = y(x + 3, off, base, amp);
+            if (b < a && b <= c && b < base - amp * 0.35) peaks.push({ x: x, y: b, id: Math.round((x + off) / 3) });
+          }
+          ctx.setLineDash([3, 5]); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(58,48,66,0.22)";
+          for (var i = 1; i < peaks.length; i++) {
+            ctx.beginPath(); ctx.moveTo(peaks[i - 1].x, peaks[i - 1].y - 34); ctx.lineTo(peaks[i].x, peaks[i].y - 34); ctx.stroke();
+          }
+          ctx.setLineDash([]);
+          peaks.forEach(function (p, k) {
+            var edge = Math.min(p.x, W - p.x) / 80;
+            var s = Math.max(0, Math.min(1, edge));
+            var pop = s < 1 ? s * (1 + 0.25 * Math.sin(s * Math.PI)) : 1;
+            var r = 11 * pop;
+            if (r <= 0.5) return;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y - 4); ctx.lineTo(p.x, p.y - 34 + r); ctx.strokeStyle = "rgba(58,48,66,0.25)"; ctx.lineWidth = 1.2; ctx.stroke();
+            ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fillStyle = "rgba(176,58,110,0.55)"; ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x, p.y - 34, r, 0, Math.PI * 2);
+            ctx.fillStyle = colors[Math.abs(Math.round(p.x + off) / 500 | 0) % colors.length];
+            ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+            ctx.strokeStyle = "rgba(58,48,66,0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+          });
+        }
+        function loop() { t += 0.9; draw(); raf = requestAnimationFrame(loop); }
+        function start() { cancelAnimationFrame(raf); size(); if (reduce.matches) draw(); else loop(); }
+        window.addEventListener("resize", function () { size(); if (reduce.matches) draw(); });
+        if (reduce.addEventListener) reduce.addEventListener("change", start);
+        document.addEventListener("visibilitychange", function () {
+          cancelAnimationFrame(raf);
+          if (!document.hidden && !reduce.matches) loop();
+        });
+        start();
+      })();
+    </script>
+  </body>
+</html>
