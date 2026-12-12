@@ -365,8 +365,22 @@
       .x-frag--near { width: clamp(240px, 34vw, 520px); filter: blur(4px) brightness(0.9); }
       .x-wind { position: absolute; left: 0; top: 0; width: 1px; height: 28vh; opacity: 0; border-radius: 1px; background: linear-gradient(to bottom, transparent, rgb(255 195 122 / 0.75), transparent); will-change: transform, opacity; }
       .x-wind:nth-child(even) { background: linear-gradient(to bottom, transparent, rgb(185 163 232 / 0.75), transparent); height: 20vh; }
-      @media (max-width: 899px) { .x-frag--wide { display: none; } .x-frag--near { width: clamp(180px, 52vw, 320px); } }
-      @media (prefers-reduced-motion: reduce) { .x-wind { display: none; } }
+      .x-wind--m { display: none; }
+      /* Passing floors: beam frames rushing out from the centre */
+      .x-rings { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; opacity: 0; will-change: opacity; }
+      .x-ring { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; box-sizing: border-box; border: 3px solid #3B2A6B; box-shadow: inset 0 0 14px rgb(255 154 77 / 0.22), inset 0 0 0 1px rgb(255 195 122 / 0.16); opacity: 0; transform: scale(0); will-change: transform, opacity; }
+      @media (max-width: 899px) {
+        .x-frag--wide { display: none; }
+        .x-shaft__img { object-position: 50% 50%; }
+        .x-shaft__dim { background: radial-gradient(ellipse 60% 45% at 50% 50%, rgb(20 15 38 / 0.4), rgb(20 15 38 / 0.48) 60%, rgb(20 15 38 / 0.55)); }
+        .x-frag--far { filter: none; }
+        .x-frag--mid { filter: none; }
+        .x-frag--near { width: 80vw; filter: none; }
+        .x-wind--m { display: block; }
+        .x-wind { height: 44vh; }
+        .x-wind:nth-child(even) { height: 34vh; }
+      }
+      @media (prefers-reduced-motion: reduce) { .x-wind, .x-rings { display: none; } }
 
       /* Floors: a beam-and-railing divider in each gap, with two lanterns */
       .x-sec { position: relative; }
@@ -413,9 +427,20 @@
         @keyframes x-flash { 0% { filter: none; } 25% { filter: brightness(1.9) drop-shadow(0 0 10px rgb(255 154 77 / 0.9)); } 100% { filter: none; } }
       }
       @media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
-        .x-fall .x-sec:not(.is-landed) { transform: translateY(60px); }
-        .x-fall .x-sec.is-landed { animation-name: x-land-m; }
-        @keyframes x-land-m { 0% { opacity: 0; transform: translateY(60px); } 55% { opacity: 1; transform: translateY(-8px); } 78% { transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
+        .x-fall .x-sec:not(.is-landed) { transform: translateY(90px); }
+        .x-fall .x-sec.is-landed { animation: x-land-m 640ms linear both; }
+        .x-fall .x-sec.is-landed::before, .x-fall .x-sec.is-landed::after { animation-delay: 200ms; }
+        /* Rise with a quick overshoot, land at 46%, then a 120ms shake */
+        @keyframes x-land-m {
+          0% { opacity: 0; transform: translateY(90px); animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+          34% { opacity: 1; transform: translateY(-12px); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 1); }
+          46% { transform: translate3d(0, 0, 0); animation-timing-function: linear; }
+          50% { transform: translate3d(3px, 1px, 0); }
+          55% { transform: translate3d(-3px, -1px, 0); }
+          60% { transform: translate3d(2px, 1px, 0); }
+          65% { transform: translate3d(0, 0, 0); }
+          100% { opacity: 1; transform: none; }
+        }
       }
       @media (prefers-reduced-motion: reduce) { .x-floor, .x-floor__track i { transition: none; } .x-floor.is-bump .x-floor__pill { animation: none; } }
     </style>
@@ -428,17 +453,21 @@
       </div>
       <div class="x-shaft__dim"></div>
     </div>
+    <div class="x-rings" id="x-rings" aria-hidden="true">
+      <i class="x-ring"></i><i class="x-ring"></i><i class="x-ring"></i><i class="x-ring"></i><i class="x-ring"></i>
+    </div>
     <div class="x-frags" id="x-frags" aria-hidden="true">
       <img class="x-frag x-frag--far" data-side="l" data-depth="far" data-y="0.15" data-rot="-8" src="frag_stairs.webp" alt="" />
-      <img class="x-frag x-frag--far x-frag--wide" data-side="r" data-depth="far" data-y="0.55" data-rot="12" data-flip src="frag_room.webp" alt="" />
+      <img class="x-frag x-frag--far" data-side="r" data-depth="far" data-y="0.55" data-rot="12" data-flip src="frag_room.webp" alt="" />
       <img class="x-frag x-frag--far x-frag--wide" data-side="l" data-depth="far" data-y="0.85" data-rot="6" data-flip src="frag_roof.webp" alt="" />
       <img class="x-frag x-frag--mid" data-side="r" data-depth="mid" data-y="0.3" data-rot="-5" src="frag_roof.webp" alt="" />
       <img class="x-frag x-frag--mid x-frag--wide" data-side="l" data-depth="mid" data-y="0.6" data-rot="9" src="frag_room.webp" alt="" />
-      <img class="x-frag x-frag--mid x-frag--wide" data-side="r" data-depth="mid" data-y="0.95" data-rot="-14" data-flip src="frag_stairs.webp" alt="" />
+      <img class="x-frag x-frag--mid" data-side="r" data-depth="mid" data-y="0.95" data-rot="-14" data-flip src="frag_stairs.webp" alt="" />
       <img class="x-frag x-frag--mid" data-side="l" data-depth="mid" data-y="1.15" data-rot="-3" data-flip src="frag_room.webp" alt="" />
       <img class="x-frag x-frag--near" data-side="r" data-depth="near" data-y="0.7" data-rot="18" src="frag_stairs.webp" alt="" />
       <img class="x-frag x-frag--near" data-side="l" data-depth="near" data-y="1.4" data-rot="-16" data-flip src="frag_roof.webp" alt="" />
       <i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i><i class="x-wind"></i>
+      <i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i><i class="x-wind x-wind--m"></i>
     </div>
     <div class="page" id="top">
       <header class="x-top" id="x-top" aria-label="Site">
@@ -864,10 +893,15 @@
         var winds = [].slice.call(layer.querySelectorAll(".x-wind")).map(function (el, i) {
           return { el: el, y0: Math.random() * 2, sp: 2 + Math.random() * 1.6, o: 0.5 + Math.random() * 0.5, x: 0, k: null };
         });
+        var ringBox = document.getElementById("x-rings");
+        var rings = [].slice.call(ringBox.querySelectorAll(".x-ring"));
+        var ALPHA_M = { far: 0.35, mid: 0.6, near: 0.9 };
         var vw, vh, heroH, maxS, narrow;
         function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
         function pickX(f) {
-          var c = f.side === "l" ? (narrow ? -0.12 : -0.08) + Math.random() * (narrow ? 0.18 : 0.2) : (narrow ? 0.94 : 0.88) + Math.random() * (narrow ? 0.18 : 0.2);
+          var c;
+          if (narrow && f.depth === "near") c = f.side === "l" ? -0.22 + Math.random() * 0.16 : 1.06 + Math.random() * 0.16;
+          else c = f.side === "l" ? (narrow ? -0.12 : -0.08) + Math.random() * (narrow ? 0.18 : 0.2) : (narrow ? 0.94 : 0.88) + Math.random() * (narrow ? 0.18 : 0.2);
           return c * vw - f.w / 2;
         }
         function measure() {
@@ -879,59 +913,88 @@
             f.w = f.el.offsetWidth || 200; f.h = f.el.offsetHeight || f.w * 0.9;
             f.x = pickX(f);
           });
-          winds.forEach(function (w) { w.x = (0.04 + Math.random() * 0.92) * vw; });
+          winds.forEach(function (w) { w.on = getComputedStyle(w.el).display !== "none"; w.x = (0.04 + Math.random() * 0.92) * vw; });
         }
         function render(s, vel, still) {
           var fade = still ? 1 : clamp((s - heroH * 0.25) / (heroH * 0.6), 0, 1);
           shaft.style.opacity = fade; layer.style.opacity = fade;
           /* Endless zoom: two copies half a cycle apart; the top one fades out before it resets */
           var p = still ? 0.25 : Math.max(0, s - heroH * 0.4) / vh;
+          var zoom = narrow ? 2.6 : 1.8;
           for (var i = 0; i < 2; i++) {
             var f = (p + i * 0.5) % 1;
-            shots[i].style.transform = "scale(" + Math.pow(1.8, f).toFixed(4) + ")";
+            shots[i].style.transform = "scale(" + Math.pow(zoom, f).toFixed(4) + ")";
             if (i === 1) shots[i].style.opacity = (1 - Math.abs(2 * f - 1)).toFixed(3);
           }
           spin.style.transform = "rotate(" + (still ? 0 : (4 * s / maxS)).toFixed(3) + "deg)";
-          var mul = narrow ? 0.7 : 1;
+          /* Passing floors: five frames evenly spaced in depth, each respawning at the centre as it leaves */
+          ringBox.style.opacity = (fade * (narrow ? 0.6 : 0.35)).toFixed(3);
+          if (!still) {
+            var rp = Math.max(0, s - heroH * 0.4) / (vh * (narrow ? 0.8 : 1.2));
+            rings.forEach(function (el, i) {
+              var q = (rp + i / rings.length) % 1;
+              var sc = q * 0.2 / (1.2 - q);
+              el.style.transform = "scale(" + sc.toFixed(4) + ")";
+              el.style.opacity = Math.min(1, q / 0.15, (1 - q) / 0.08).toFixed(3);
+            });
+          }
+          var col0 = vw * 0.06, col1 = vw * 0.94;
           frags.forEach(function (f) {
             if (!f.on) return;
-            var L = vh + f.h + 40, raw = f.y0 * vh - (still ? 0 : s) * SPEED[f.depth];
+            var spd = SPEED[f.depth] * (narrow && f.depth === "near" ? 1.5 : 1);
+            var L = vh + f.h + 40, raw = f.y0 * vh - (still ? 0 : s) * spd;
             var k = Math.floor(raw / L);
             if (f.k !== null && k !== f.k) f.x = pickX(f);
             f.k = k;
             var y = raw - k * L - f.h, pass = 1 - (y + f.h) / L;
             var sc = 1 + pass * GROW[f.depth], r = f.rot + pass * (f.rot < 0 ? -8 : 8);
             f.el.style.transform = "translate3d(" + f.x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + (sc * f.flip).toFixed(3) + "," + sc.toFixed(3) + ")";
-            f.el.style.opacity = (ALPHA[f.depth] * mul).toFixed(2);
+            var a = ALPHA[f.depth];
+            if (narrow) {
+              a = ALPHA_M[f.depth];
+              var w0 = f.x + f.w * (1 - sc) / 2, w1 = w0 + f.w * sc;
+              if (w1 > col0 && w0 < col1) a = Math.min(a, 0.5);
+            }
+            f.el.style.opacity = a.toFixed(2);
           });
-          var gust = still ? 0 : clamp(vel / 35, 0, 1);
+          var gust = still ? 0 : clamp(vel / (narrow ? 12 : 35), 0, 1);
+          var wa = narrow ? 0.75 : 0.55;
           winds.forEach(function (w) {
+            if (!w.on) return;
             var L = vh * 1.4, raw = w.y0 * vh - s * w.sp;
             var k = Math.floor(raw / L);
             if (w.k !== null && k !== w.k) w.x = (0.04 + Math.random() * 0.92) * vw;
             w.k = k;
             w.el.style.transform = "translate3d(" + w.x.toFixed(1) + "px," + (raw - k * L - vh * 0.3).toFixed(1) + "px,0)";
-            w.el.style.opacity = (gust * 0.55 * w.o).toFixed(3);
+            w.el.style.opacity = (gust * wa * w.o).toFixed(3);
           });
         }
-        var sy = window.scrollY || 0, last = sy, vel = 0, raf = 0;
+        /* One rAF loop reads scrollY every frame and keeps going 1.5s past the last
+           scroll or touch event, so iOS momentum scrolling (sparse scroll events) stays smooth */
+        var sy = window.scrollY || 0, last = sy, vel = 0, raf = 0, lastEvt = 0, TAIL = 1500;
+        function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
         function frame() {
           raf = 0;
           var t = window.scrollY || 0;
-          sy += (t - sy) * 0.12;
+          sy += (t - sy) * (narrow ? 0.18 : 0.12);
           vel += (Math.abs(t - last) - vel) * 0.18; last = t;
-          if (Math.abs(t - sy) < 0.3 && vel < 0.15) { sy = t; vel = 0; render(sy, 0, false); return; }
+          var settled = Math.abs(t - sy) < 0.3 && vel < 0.15;
+          if (settled && now() - lastEvt > TAIL) { sy = t; vel = 0; render(sy, 0, false); return; }
           render(sy, vel, false);
-          start();
+          raf = requestAnimationFrame(frame);
         }
         function start() { if (!raf && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); }
+        function poke() { lastEvt = now(); start(); }
         function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
         function setup() {
           stop(); measure();
           if (reduce.matches) { render(0, 0, true); return; }
           sy = last = window.scrollY || 0; render(sy, 0, false);
         }
-        window.addEventListener("scroll", start, { passive: true });
+        window.addEventListener("scroll", poke, { passive: true });
+        window.addEventListener("touchmove", poke, { passive: true });
+        window.addEventListener("touchend", poke, { passive: true });
+        window.addEventListener("wheel", poke, { passive: true });
         window.addEventListener("resize", function () { setup(); start(); });
         window.addEventListener("load", setup);
         document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
