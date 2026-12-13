@@ -276,8 +276,8 @@
         .x-st--loc { animation-delay: -3.2s; animation-duration: 4.6s; }
       }
       @media (prefers-reduced-motion: reduce) { .x-st { transition: none !important; animation: none !important; } }
-      .x-gh { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 2px solid var(--x-ink); border-radius: 50%; background: #fff; color: var(--x-ink); transition: background var(--dur-quick) ease; }
-      .x-gh:hover { background: var(--x-lav); }
+      .x-gh { flex: none; width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 2px solid var(--x-ink); border-radius: 50%; background: linear-gradient(135deg, #FF9A4D, #FFC37A); color: #140F26; transition: box-shadow var(--dur-quick) ease, filter var(--dur-quick) ease; }
+      .x-gh:hover { color: #140F26; box-shadow: 0 0 0 4px rgba(255, 154, 77, 0.18), 0 0 18px rgba(255, 154, 77, 0.55); filter: brightness(1.05); }
       .x-gh svg { width: 22px; height: 22px; }
       .x-top .x-gh { margin-left: auto; }
       .x-top .x-gh + .x-lang { margin-left: 0; }
@@ -534,7 +534,7 @@
           <div class="x-focus">
             <div class="x-pill x-bg-sky x-in"><span class="x-pill__ico" aria-hidden="true">∿</span><h3><span data-l="zh">时间序列预测</span><span data-l="en">Time-series forecasting</span></h3><p><span data-l="zh">多尺度特征 + 时间相位建模，提升长时序电力负荷预测精度。</span><span data-l="en">Multi-scale features + temporal phase modeling for more accurate long-horizon power load forecasts.</span></p></div>
             <div class="x-pill x-bg-pink x-in"><span class="x-pill__ico" aria-hidden="true">◎</span><h3><span data-l="zh">RAG + 大模型事件检测</span><span data-l="en">LLM event detection with RAG</span></h3><p><span data-l="zh">检索历史事件 + 大模型关系推理，无监督发现社交媒体新事件。</span><span data-l="en">Retrieve past events + LLM relation reasoning to discover new social-media events without supervision.</span></p></div>
-            <div class="x-pill x-bg-mint x-in"><span class="x-pill__ico" aria-hidden="true">▶</span><h3><span data-l="zh">AI 短视频自动剪辑</span><span data-l="en">AI short-video auto-editing</span></h3><p><span data-l="zh">台词理解 + 镜头检索匹配 + 自动配音字幕，一键批量出片。</span><span data-l="en">Script understanding, shot matching, auto voice and subtitles, batch export.</span></p></div>
+            <div class="x-pill x-bg-mint x-in"><span class="x-pill__ico" aria-hidden="true">▶</span><h3><span data-l="zh">AI 视频多语言译制</span><span data-l="en">AI multilingual video dubbing</span></h3><p><span data-l="zh">语音识别 + 大模型翻译 + AI 配音与时间轴对齐，批量出多语成片。</span><span data-l="en">Speech recognition, LLM translation, AI voices with timeline alignment — multilingual videos in batch.</span></p></div>
           </div>
         </section>
 
