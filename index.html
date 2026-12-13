@@ -591,6 +591,32 @@
           <div class="x-pgroup" id="projects-vibe">
           <h3 class="x-subhead"><span class="x-subtag x-bg-mint">Vibe Coding</span><span data-l="zh">Vibe Coding 项目</span><span data-l="en">Vibe Coding Projects</span><span class="x-count">2</span></h3>
           <div class="x-projects">
+            <article class="x-card x-in" style="--x-c: var(--x-sky)">
+              <div class="x-card__top">
+                <span class="x-card__badge">InsightAgent</span>
+                <span class="x-card__meta"><span data-l="zh">开发人</span><span data-l="en">Developer</span></span>
+              </div>
+              <h3><span data-l="zh">InsightAgent · GitHub 反馈洞察 Agent</span><span data-l="en">InsightAgent · GitHub feedback insight agent</span></h3>
+              <p class="x-card__sum"><span data-l="zh">输入公开仓库和研究目标，Agent 采集 Issues 与评论，归纳反馈主题和产品机会，每条结论都能回到 GitHub 原文核对，最后导出 Markdown 报告。</span><span data-l="en">Give it a public repo and a research goal: the agent collects Issues and comments, groups feedback themes and product opportunities, links every finding back to the original GitHub text, and exports a Markdown report.</span></p>
+              <figure class="x-shot x-shot--duo"><img src="insight_workspace.jpg" alt="InsightAgent 三栏研究工作台 / InsightAgent three-panel research workspace" width="1536" height="960" loading="lazy" /><img src="insight_report-review.jpg" alt="报告核对：反馈主题、机会优先级与原始证据 / Report review: themes, opportunity ranking and source evidence" width="747" height="1068" loading="lazy" /></figure>
+              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">产品经理要从大量 Issues 和评论里人工找需求，AI 总结又难核对来源。</span><span data-l="en">PMs dig through piles of Issues and comments by hand, and AI summaries are hard to trace back to their sources.</span></p></div>
+              <ul class="x-stack"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>AI SDK ToolLoopAgent</li><li><span data-l="zh">MCP（只读 GitHub 采集）</span><span data-l="en">MCP (read-only GitHub collection)</span></li><li><span data-l="zh">OpenAI 兼容 LLM</span><span data-l="en">OpenAI-compatible LLM</span></li><li>json-render</li><li>Zod</li><li>Playwright</li></ul>
+              <details class="x-more">
+                <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
+                <ol class="x-flow">
+                  <li><b><span data-l="zh">发起研究</span><span data-l="en">Start</span></b><span data-l="zh">输入 owner/repo 与采样要求</span><span data-l="en">Enter owner/repo and the sampling scope</span></li>
+                  <li><b><span data-l="zh">MCP 采集</span><span data-l="en">Collect</span></b><span data-l="zh">只读 MCP 读取 Issues、评论与标签，注明样本范围</span><span data-l="en">A read-only MCP reads Issues, comments and labels and notes the sample scope</span></li>
+                  <li><b><span data-l="zh">AI 归纳</span><span data-l="en">Analyze</span></b><span data-l="zh">ToolLoopAgent 归纳反馈主题与产品机会，流式渲染洞察面板</span><span data-l="en">ToolLoopAgent groups themes and opportunities and streams them into the insight panel</span></li>
+                  <li><b><span data-l="zh">核对证据</span><span data-l="en">Verify</span></b><span data-l="zh">展开原文节选对照 AI 结论，确认或驳回</span><span data-l="en">Compare AI findings with source excerpts, then confirm or reject</span></li>
+                  <li><b><span data-l="zh">排序保存</span><span data-l="en">Rank &amp; save</span></b><span data-l="zh">上移/下移调整优先级，保存报告版本</span><span data-l="en">Reorder priorities and save a report version</span></li>
+                  <li><b><span data-l="zh">导出</span><span data-l="en">Export</span></b><span data-l="zh">Markdown 报告保留审核决定与 Issue、评论链接</span><span data-l="en">The Markdown report keeps review decisions and links to Issues and comments</span></li>
+                </ol>
+              </details>
+              <div class="x-ctas">
+                <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/InsightAgent/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
+                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/InsightAgent" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
+              </div>
+            </article>
             <article class="x-card x-in" style="--x-c: var(--x-mint)">
               <div class="x-card__top">
                 <span class="x-card__badge">Prismdub</span>
@@ -617,40 +643,10 @@
                   <li><b><span data-l="zh">时间轴对齐</span><span data-l="en">Timeline alignment</span></b><span data-l="zh">本地对齐到原视频节奏</span><span data-l="en">Aligned locally to the original timing</span></li>
                   <li><b><span data-l="zh">合成成片</span><span data-l="en">Render</span></b><span data-l="zh">FFmpeg 合成，按「商品_站点_语言」命名导出</span><span data-l="en">FFmpeg render, named {product}_{site}_{language}</span></li>
                 </ol>
-                <ul class="x-extra">
-                  <li><span data-l="zh">提交前预估费用，超预算自动暂停；五栏看板展示每条进度。</span><span data-l="en">Cost is estimated before submitting and the batch pauses when over budget; a five-column board shows each item's progress.</span></li>
-                  <li><span data-l="zh">质检看配音加速、画面拉伸、识别置信度、残留中文、术语未使用，复核页高亮问题句。</span><span data-l="en">QC checks voice speed-up, video stretch, recognition confidence, leftover Chinese and unused terms; the review page highlights problem sentences.</span></li>
-                </ul>
               </details>
               <div class="x-ctas">
                 <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/Prismdub/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
                 <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/Prismdub" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
-              </div>
-            </article>
-            <article class="x-card x-in" style="--x-c: var(--x-sky)">
-              <div class="x-card__top">
-                <span class="x-card__badge">InsightAgent</span>
-                <span class="x-card__meta"><span data-l="zh">开发人</span><span data-l="en">Developer</span></span>
-              </div>
-              <h3><span data-l="zh">InsightAgent · GitHub 反馈洞察 Agent</span><span data-l="en">InsightAgent · GitHub feedback insight agent</span></h3>
-              <p class="x-card__sum"><span data-l="zh">输入公开仓库和研究目标，Agent 采集 Issues 与评论，归纳反馈主题和产品机会，每条结论都能回到 GitHub 原文核对，最后导出 Markdown 报告。</span><span data-l="en">Give it a public repo and a research goal: the agent collects Issues and comments, groups feedback themes and product opportunities, links every finding back to the original GitHub text, and exports a Markdown report.</span></p>
-              <figure class="x-shot x-shot--duo"><img src="insight_workspace.jpg" alt="InsightAgent 三栏研究工作台 / InsightAgent three-panel research workspace" width="1536" height="960" loading="lazy" /><img src="insight_report-review.jpg" alt="报告核对：反馈主题、机会优先级与原始证据 / Report review: themes, opportunity ranking and source evidence" width="747" height="1068" loading="lazy" /></figure>
-              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">产品经理要从大量 Issues 和评论里人工找需求，AI 总结又难核对来源。</span><span data-l="en">PMs dig through piles of Issues and comments by hand, and AI summaries are hard to trace back to their sources.</span></p></div>
-              <ul class="x-stack"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>AI SDK ToolLoopAgent</li><li><span data-l="zh">MCP（只读 GitHub 采集）</span><span data-l="en">MCP (read-only GitHub collection)</span></li><li><span data-l="zh">OpenAI 兼容 LLM</span><span data-l="en">OpenAI-compatible LLM</span></li><li>json-render</li><li>Zod</li><li>Playwright</li></ul>
-              <details class="x-more">
-                <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
-                <ol class="x-flow">
-                  <li><b><span data-l="zh">发起研究</span><span data-l="en">Start</span></b><span data-l="zh">输入 owner/repo 与采样要求</span><span data-l="en">Enter owner/repo and the sampling scope</span></li>
-                  <li><b><span data-l="zh">MCP 采集</span><span data-l="en">Collect</span></b><span data-l="zh">只读 MCP 读取 Issues、评论与标签，注明样本范围</span><span data-l="en">A read-only MCP reads Issues, comments and labels and notes the sample scope</span></li>
-                  <li><b><span data-l="zh">AI 归纳</span><span data-l="en">Analyze</span></b><span data-l="zh">ToolLoopAgent 归纳反馈主题与产品机会，流式渲染洞察面板</span><span data-l="en">ToolLoopAgent groups themes and opportunities and streams them into the insight panel</span></li>
-                  <li><b><span data-l="zh">核对证据</span><span data-l="en">Verify</span></b><span data-l="zh">展开原文节选对照 AI 结论，确认或驳回</span><span data-l="en">Compare AI findings with source excerpts, then confirm or reject</span></li>
-                  <li><b><span data-l="zh">排序保存</span><span data-l="en">Rank &amp; save</span></b><span data-l="zh">上移/下移调整优先级，保存报告版本</span><span data-l="en">Reorder priorities and save a report version</span></li>
-                  <li><b><span data-l="zh">导出</span><span data-l="en">Export</span></b><span data-l="zh">Markdown 报告保留审核决定与 Issue、评论链接</span><span data-l="en">The Markdown report keeps review decisions and links to Issues and comments</span></li>
-                </ol>
-              </details>
-              <div class="x-ctas">
-                <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/InsightAgent/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
-                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/InsightAgent" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
               </div>
             </article>
           </div>
