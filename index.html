@@ -593,38 +593,38 @@
           <div class="x-projects">
             <article class="x-card x-in" style="--x-c: var(--x-mint)">
               <div class="x-card__top">
-                <span class="x-card__badge">LensFlow</span>
+                <span class="x-card__badge">Prismdub</span>
                 <span class="x-card__meta"><span data-l="zh">开发人</span><span data-l="en">Developer</span></span>
               </div>
-              <h3><span data-l="zh">镜流 LensFlow · AI 短视频自动剪辑工作台</span><span data-l="en">LensFlow · AI short-video auto-editing studio</span></h3>
-              <p class="x-card__sum"><span data-l="zh">按文件夹整理素材 + 一段口播台词，自动逐句匹配镜头、配音、烧录字幕，批量导出竖屏短视频，全程本地运行。</span><span data-l="en">Organise footage in folders, give a voice-over script, and it matches shots line by line, adds voice and subtitles, and batch-exports vertical videos — all running locally.</span></p>
-              <figure class="x-shot"><img src="lensflow_story.jpg" alt="LensFlow workbench, storyboard step" width="1440" height="900" loading="lazy" /></figure>
-              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">带货短视频要从大量素材里逐句挑镜头、配音、加字幕，人工剪辑慢。</span><span data-l="en">Picking shots line-by-line from large footage libraries, then voicing and subtitling product videos by hand is slow.</span></p></div>
+              <h3><span data-l="zh">棱声 Prismdub · AI 视频批量多语译制工作台</span><span data-l="en">Prismdub · batch multilingual video dubbing studio</span></h3>
+              <p class="x-card__sum"><span data-l="zh">一条中文商品视频，按配方批量译制成印尼语、马来语、泰语、越南语成片，自动质检，只把有问题的条目交给人工复核，全程本地运行。</span><span data-l="en">Turns one Chinese product video into Indonesian, Malay, Thai and Vietnamese versions in batch from a recipe, checks them automatically, and sends only flagged items to human review — running locally.</span></p>
+              <figure class="x-shot"><img src="prismdub_board.jpg" alt="Prismdub pipeline board" width="1440" height="900" loading="lazy" /></figure>
+              <div class="x-solve"><b><span data-l="zh">解决了什么</span><span data-l="en">Problem solved</span></b><p><span data-l="zh">面向东南亚多站点的商家，一条视频要手动做四种语言、逐条检查、逐条改名，重复又容易漏。</span><span data-l="en">Sellers covering several Southeast Asian sites had to make four language versions of each video by hand, check each one and rename each file — repetitive and error-prone.</span></p></div>
               <ul class="x-stickers">
-                <li class="x-bg-mint"><b>14/14</b><span data-l="zh">演示镜头全部匹配</span><span data-l="en">shots matched in demo</span></li>
-                <li class="x-bg-lemon"><b>≈45 <span data-l="zh">秒</span><span data-l="en">s</span></b><span data-l="zh">出一条 30 秒成片</span><span data-l="en">to produce a 30 s video</span></li>
-                <li class="x-bg-sky"><b>1080×1920</b><span data-l="zh">竖屏带配音字幕</span><span data-l="en">vertical, with voice &amp; subtitles</span></li>
-                <li class="x-bg-pink"><b>0</b><span data-l="zh">上传，素材只留本机</span><span data-l="en">uploads, footage stays local</span></li>
+                <li class="x-bg-mint"><b>4</b><span data-l="zh">种语言一次投入批量出片</span><span data-l="en">languages from one batch</span></li>
+                <li class="x-bg-lemon"><b><span data-l="zh">1 次</span><span data-l="en">1×</span></b><span data-l="zh">每条源视频只识别一次</span><span data-l="en">speech recognition per source video</span></li>
+                <li class="x-bg-sky"><b><span data-l="zh">5 项</span><span data-l="en">5</span></b><span data-l="zh">逐句质检规则</span><span data-l="en">per-sentence QC rules</span></li>
+                <li class="x-bg-pink"><b>43</b><span data-l="zh">流水线测试用例全部通过</span><span data-l="en">pipeline tests, all passing</span></li>
               </ul>
-              <ul class="x-stack"><li>FastAPI</li><li><span data-l="zh">原生 JS 前端</span><span data-l="en">Vanilla JS front end</span></li><li><span data-l="zh">DeepSeek / OpenAI 兼容 LLM</span><span data-l="en">DeepSeek / OpenAI-compatible LLM</span></li><li>Whisper / FunASR</li><li>Edge TTS</li><li>FFmpeg</li><li>SQLite</li></ul>
+              <ul class="x-stack"><li>Python</li><li>Flask</li><li>pywebview</li><li>DeepSeek</li><li><span data-l="zh">阿里百炼 ASR</span><span data-l="en">Alibaba Bailian ASR</span></li><li>Azure TTS</li><li>FFmpeg</li></ul>
               <details class="x-more">
                 <summary><span data-l="zh">展开看流程</span><span data-l="en">See the pipeline</span></summary>
                 <ol class="x-flow">
-                  <li><b><span data-l="zh">扫描素材</span><span data-l="en">Scan footage</span></b><span data-l="zh">只读，文件夹即标签</span><span data-l="en">Read-only; folders are the tags</span></li>
-                  <li><b><span data-l="zh">台词</span><span data-l="en">Script</span></b><span data-l="zh">AI 生成或粘贴，自动拆句为画面意图</span><span data-l="en">AI-written or pasted, split into per-line visual intents</span></li>
-                  <li><b><span data-l="zh">分镜匹配</span><span data-l="en">Shot matching</span></b><span data-l="zh">规则粗筛 Top 30 + 大模型精排，每句 3 个候选及理由</span><span data-l="en">Rule-based Top 30 shortlist + LLM re-ranking; 3 candidates per line, with reasons</span></li>
-                  <li><b><span data-l="zh">质检</span><span data-l="en">QA</span></b><span data-l="zh">匹配率、重复、时长</span><span data-l="en">Match rate, repeats, duration</span></li>
-                  <li><b><span data-l="zh">渲染</span><span data-l="en">Render</span></b><span data-l="zh">Edge TTS 配音、字幕、BGM、FFmpeg 导出</span><span data-l="en">Edge TTS voice, subtitles, BGM, FFmpeg export</span></li>
-                  <li><b><span data-l="zh">报告</span><span data-l="en">Report</span></b><span data-l="zh">输出本次出片报告</span><span data-l="en">A report for each run</span></li>
+                  <li><b><span data-l="zh">提取音频</span><span data-l="en">Extract audio</span></b><span>FFmpeg</span></li>
+                  <li><b><span data-l="zh">语音识别</span><span data-l="en">Speech recognition</span></b><span data-l="zh">阿里百炼 ASR</span><span data-l="en">Alibaba Bailian ASR</span></li>
+                  <li><b><span data-l="zh">翻译</span><span data-l="en">Translate</span></b><span data-l="zh">DeepSeek，按术语表</span><span data-l="en">DeepSeek, with a glossary</span></li>
+                  <li><b><span data-l="zh">配音</span><span data-l="en">Voice</span></b><span data-l="zh">Azure AI 配音</span><span data-l="en">Azure AI voices</span></li>
+                  <li><b><span data-l="zh">时间轴对齐</span><span data-l="en">Timeline alignment</span></b><span data-l="zh">本地对齐到原视频节奏</span><span data-l="en">Aligned locally to the original timing</span></li>
+                  <li><b><span data-l="zh">合成成片</span><span data-l="en">Render</span></b><span data-l="zh">FFmpeg 合成，按「商品_站点_语言」命名导出</span><span data-l="en">FFmpeg render, named {product}_{site}_{language}</span></li>
                 </ol>
                 <ul class="x-extra">
-                  <li><span data-l="zh">人工改选写入本地反馈库，越用越懂偏好。</span><span data-l="en">Manual picks go into a local feedback store, so it learns your preferences over time.</span></li>
-                  <li><span data-l="zh">网页 / 命令行 / 监听文件夹三种自动化入口，失败可重试、重启不丢任务。</span><span data-l="en">Three automation entry points (web, CLI, watched folder); failed jobs can be retried and nothing is lost on restart.</span></li>
+                  <li><span data-l="zh">提交前预估费用，超预算自动暂停；五栏看板展示每条进度。</span><span data-l="en">Cost is estimated before submitting and the batch pauses when over budget; a five-column board shows each item's progress.</span></li>
+                  <li><span data-l="zh">质检看配音加速、画面拉伸、识别置信度、残留中文、术语未使用，复核页高亮问题句。</span><span data-l="en">QC checks voice speed-up, video stretch, recognition confidence, leftover Chinese and unused terms; the review page highlights problem sentences.</span></li>
                 </ul>
               </details>
               <div class="x-ctas">
-                <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/LensFlow/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
-                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/LensFlow" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
+                <a class="x-btn x-btn--lav" href="https://nguyenthihongcuc218-source.github.io/Prismdub/" target="_blank" rel="noopener"><span data-l="zh">展示页 ↗</span><span data-l="en">Showcase ↗</span></a>
+                <a class="x-btn" href="https://github.com/nguyenthihongcuc218-source/Prismdub" target="_blank" rel="noopener"><span data-l="zh">源码 ↗</span><span data-l="en">Source ↗</span></a>
               </div>
             </article>
             <article class="x-card x-in" style="--x-c: var(--x-sky)">
